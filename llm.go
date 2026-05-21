@@ -1,0 +1,24 @@
+package cogito
+
+import (
+	"context"
+
+	"github.com/sashabaranov/go-openai"
+)
+
+// LLMUsage itu info token usage dari response LLM
+type LLMUsage struct {
+	PromptTokens     int
+	CompletionTokens int
+	TotalTokens      int
+}
+
+type LLM interface {
+	Ask(ctx context.Context, f Fragment) (Fragment, error)
+	CreateChatCompletion(ctx context.Context, request openai.ChatCompletionRequest) (LLMReply, LLMUsage, error)
+}
+
+type LLMReply struct {
+	ChatCompletionResponse openai.ChatCompletionResponse
+	ReasoningContent       string
+}
